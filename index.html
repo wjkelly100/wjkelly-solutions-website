@@ -1,1092 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bill Kelly | Entrepreneur, Advisor, Author</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-40L45BE4RN"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-40L45BE4RN');
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --color-bg: #faf9f7;
-            --color-text: #1a1a1a;
-            --color-text-muted: #5a5a5a;
-            --color-accent: #2d4a3e;
-            --color-accent-light: #e8eeeb;
-            --color-warm: #c4a574;
-            --color-border: #e0ddd8;
-            --font-serif: 'Instrument Serif', Georgia, serif;
-            --font-sans: 'DM Sans', -apple-system, sans-serif;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background: var(--color-bg);
-            color: var(--color-text);
-            line-height: 1.6;
-            font-size: 17px;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* Noise texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0.03;
-            pointer-events: none;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-            z-index: 1000;
-        }
-
-        a {
-            color: var(--color-accent);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        a:hover {
-            color: var(--color-warm);
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            padding: 1.5rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 100;
-            background: linear-gradient(to bottom, var(--color-bg) 0%, var(--color-bg) 70%, transparent 100%);
-        }
-
-        .nav-logo {
-            font-family: var(--font-serif);
-            font-size: 1.4rem;
-            color: var(--color-text);
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-logo img {
-            height: 32px;
-            width: auto;
-            display: block;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--color-text-muted);
-            font-size: 0.9rem;
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--color-warm);
-            transition: width 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--color-text);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            padding: 8rem 6rem 6rem;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .hero-content {
-            animation: fadeUp 0.8s ease-out;
-        }
-
-        .hero-mark {
-            display: block;
-            height: 42px;
-            width: auto;
-            margin-bottom: 2rem;
-            opacity: 0.85;
-        }
-
-        .hero-eyebrow {
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.15em;
-            color: var(--color-text-muted);
-            margin-bottom: 1.5rem;
-            font-weight: 500;
-        }
-
-        .hero-title {
-            font-family: var(--font-serif);
-            font-size: clamp(3rem, 5vw, 4.5rem);
-            font-weight: 400;
-            line-height: 1.1;
-            letter-spacing: -0.03em;
-            margin-bottom: 1.5rem;
-        }
-
-        .hero-title em {
-            font-style: italic;
-            color: var(--color-accent);
-        }
-
-        .hero-intro {
-            font-size: 1.15rem;
-            color: var(--color-text-muted);
-            max-width: 480px;
-            margin-bottom: 2.5rem;
-            line-height: 1.7;
-        }
-
-        .hero-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.75rem;
-            background: var(--color-accent);
-            color: white;
-            padding: 1rem 2rem;
-            font-weight: 500;
-            font-size: 0.95rem;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .hero-cta:hover {
-            background: var(--color-text);
-            color: white;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-        }
-
-        .hero-cta svg {
-            transition: transform 0.3s ease;
-        }
-
-        .hero-cta:hover svg {
-            transform: translateX(4px);
-        }
-
-        .hero-image {
-            position: relative;
-            animation: fadeUp 0.8s ease-out 0.2s backwards;
-        }
-
-        .hero-image img {
-            width: 100%;
-            max-width: 420px;
-            border-radius: 8px;
-            box-shadow: 0 32px 64px rgba(0,0,0,0.1);
-        }
-
-        .hero-image::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            width: 100%;
-            height: 100%;
-            max-width: 420px;
-            border: 2px solid var(--color-warm);
-            border-radius: 8px;
-            z-index: -1;
-        }
-
-        /* Section Styles */
-        section {
-            padding: 6rem;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .section-label {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.2em;
-            color: var(--color-warm);
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .section-title {
-            font-family: var(--font-serif);
-            font-size: clamp(2rem, 3.5vw, 2.75rem);
-            font-weight: 400;
-            letter-spacing: -0.02em;
-            margin-bottom: 2rem;
-        }
-
-        /* Services Section */
-        #services {
-            background: linear-gradient(135deg, var(--color-accent-light) 0%, var(--color-bg) 100%);
-            border-radius: 16px;
-            margin: 0 auto;
-            max-width: calc(1400px - 6rem);
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--color-border);
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
-            border-color: var(--color-warm);
-        }
-
-        .service-icon {
-            width: 48px;
-            height: 48px;
-            background: var(--color-accent-light);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 1.5rem;
-            color: var(--color-accent);
-        }
-
-        .service-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.35rem;
-            font-weight: 400;
-            margin-bottom: 0.75rem;
-        }
-
-        .service-card p {
-            color: var(--color-text-muted);
-            font-size: 0.95rem;
-            line-height: 1.6;
-        }
-
-        /* Ventures Section */
-        #ventures {
-            padding-top: 8rem;
-        }
-
-        .ventures-intro {
-            color: var(--color-text-muted);
-            max-width: 600px;
-            margin-bottom: 3rem;
-            line-height: 1.7;
-        }
-
-        .venture-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .venture-item {
-            display: grid;
-            grid-template-columns: 180px 1fr auto;
-            align-items: center;
-            gap: 2rem;
-            padding: 2rem;
-            background: white;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .venture-item:hover {
-            border-color: var(--color-accent);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
-        }
-
-        .venture-name {
-            font-family: var(--font-serif);
-            font-size: 1.5rem;
-            font-weight: 400;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .venture-name span {
-            color: var(--color-text-muted);
-            font-family: var(--font-sans);
-            font-size: 0.85rem;
-            display: block;
-            margin-top: 0.25rem;
-        }
-
-        .venture-logo {
-            width: 48px;
-            height: 48px;
-            object-fit: contain;
-            flex-shrink: 0;
-        }
-
-        .venture-name-text {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .venture-desc {
-            color: var(--color-text-muted);
-            font-size: 0.95rem;
-        }
-
-        .venture-link {
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            white-space: nowrap;
-        }
-
-        .venture-link svg {
-            transition: transform 0.2s ease;
-        }
-
-        .venture-link:hover svg {
-            transform: translateX(3px);
-        }
-
-        /* Legacy Section */
-        .legacy-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 2rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .legacy-item {
-            text-align: center;
-            padding: 1.5rem;
-        }
-
-        .legacy-item h4 {
-            font-family: var(--font-serif);
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .legacy-item p {
-            color: var(--color-text-muted);
-            font-size: 0.85rem;
-        }
-
-        /* Writing Section */
-        .writing-intro {
-            color: var(--color-text-muted);
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-            line-height: 1.7;
-        }
-
-        .writing-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
-        .writing-card {
-            background: white;
-            border: 1px solid var(--color-border);
-            border-radius: 8px;
-            padding: 2rem;
-            transition: all 0.3s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .writing-card:hover {
-            border-color: var(--color-accent);
-            box-shadow: 0 8px 32px rgba(0,0,0,0.06);
-            transform: translateY(-2px);
-        }
-
-        .writing-source {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--color-warm);
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-        }
-
-        .writing-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.2rem;
-            font-weight: 400;
-            line-height: 1.35;
-            margin-bottom: 0.75rem;
-            color: var(--color-text);
-        }
-
-        .writing-card p {
-            color: var(--color-text-muted);
-            font-size: 0.9rem;
-            line-height: 1.6;
-            flex-grow: 1;
-        }
-
-        .writing-link {
-            font-size: 0.9rem;
-            font-weight: 500;
-            color: var(--color-accent);
-            margin-top: 1.25rem;
-        }
-
-        .writing-card:hover .writing-link {
-            color: var(--color-warm);
-        }
-
-        .writing-links {
-            display: flex;
-            gap: 2rem;
-            padding-top: 1.5rem;
-            border-top: 1px solid var(--color-border);
-        }
-
-        .writing-destination {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-weight: 500;
-            color: var(--color-text-muted);
-        }
-
-        .writing-destination:hover {
-            color: var(--color-accent);
-        }
-
-        .writing-destination svg {
-            transition: transform 0.2s ease;
-        }
-
-        .writing-destination:hover svg {
-            transform: translateX(3px);
-        }
-
-        /* Novel Section */
-        #novel {
-            background: var(--color-text);
-            color: var(--color-bg);
-            border-radius: 16px;
-            margin: 3rem auto;
-            max-width: calc(1400px - 6rem);
-            position: relative;
-            overflow: hidden;
-        }
-
-        #novel::before {
-            content: '"';
-            position: absolute;
-            top: -60px;
-            right: 60px;
-            font-family: var(--font-serif);
-            font-size: 400px;
-            color: rgba(255,255,255,0.03);
-            pointer-events: none;
-        }
-
-        #novel .section-label {
-            color: var(--color-warm);
-        }
-
-        .novel-content {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .novel-meta h3 {
-            font-family: var(--font-serif);
-            font-size: 2.5rem;
-            font-weight: 400;
-            font-style: italic;
-            margin-bottom: 0.5rem;
-        }
-
-        .novel-meta .subtitle {
-            color: rgba(255,255,255,0.5);
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .novel-author-note {
-            color: rgba(255,255,255,0.65);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            font-style: italic;
-            border-left: 2px solid var(--color-warm);
-            padding-left: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .novel-badge {
-            display: inline-block;
-            background: var(--color-warm);
-            color: var(--color-text);
-            padding: 0.5rem 1rem;
-            font-size: 0.8rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            border-radius: 4px;
-            margin-bottom: 1.5rem;
-        }
-
-        .novel-synopsis {
-            color: rgba(255,255,255,0.75);
-            line-height: 1.8;
-            font-size: 1.05rem;
-        }
-
-        .novel-cta {
-            margin-top: 2.5rem;
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .novel-cta a {
-            color: var(--color-warm);
-            font-weight: 500;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            border-bottom: 1px solid transparent;
-            padding-bottom: 2px;
-            transition: border-color 0.2s ease;
-        }
-
-        .novel-cta a:hover {
-            border-color: var(--color-warm);
-        }
-
-        /* Contact Section */
-        #contact {
-            text-align: center;
-            padding: 8rem 6rem;
-        }
-
-        #contact .section-title {
-            max-width: 500px;
-            margin: 0 auto 1rem;
-        }
-
-        .contact-subtitle {
-            color: var(--color-text-muted);
-            margin-bottom: 3rem;
-        }
-
-        .contact-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            font-weight: 500;
-            font-size: 0.95rem;
-            border-radius: 4px;
-            transition: all 0.3s ease;
-        }
-
-        .btn-primary {
-            background: var(--color-accent);
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background: var(--color-text);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            background: white;
-            color: var(--color-text);
-            border: 1px solid var(--color-border);
-        }
-
-        .btn-secondary:hover {
-            border-color: var(--color-accent);
-            color: var(--color-accent);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            padding: 3rem 6rem;
-            border-top: 1px solid var(--color-border);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .footer-text {
-            color: var(--color-text-muted);
-            font-size: 0.9rem;
-        }
-
-        .footer-logo {
-            height: 24px;
-            width: auto;
-            opacity: 0.6;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 2rem;
-        }
-
-        .footer-links a {
-            color: var(--color-text-muted);
-            font-size: 0.9rem;
-        }
-
-        /* Animations */
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .fade-in {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .hero {
-                grid-template-columns: 1fr;
-                text-align: center;
-                padding: 7rem 3rem 4rem;
-            }
-
-            .hero-intro {
-                margin: 0 auto 2.5rem;
-            }
-
-            .hero-mark {
-                margin-left: auto;
-                margin-right: auto;
-            }
-
-            .hero-image {
-                order: -1;
-                max-width: 320px;
-                margin: 0 auto;
-            }
-
-            .hero-image::before {
-                display: none;
-            }
-
-            section {
-                padding: 4rem 2rem;
-            }
-
-            #services, #novel {
-                margin: 0 1.5rem;
-            }
-
-            .novel-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .venture-item {
-                grid-template-columns: 1fr;
-                gap: 0.75rem;
-                text-align: center;
-            }
-
-            .legacy-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .writing-grid {
-                grid-template-columns: 1fr;
-            }
-
-            nav {
-                padding: 1rem 1.5rem;
-            }
-
-            .nav-logo img {
-                height: 26px;
-            }
-
-            .nav-links {
-                display: none;
-            }
-
-            footer {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
-                padding: 2rem;
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WJKelly Solutions | Sourcing, sales representation, fractional leadership and venture building</title>
+  <meta name="description" content="WJKelly Solutions LLC sources products from overseas manufacturers, represents US companies abroad, provides fractional leadership in the US, and builds new ventures including TrueMath and Tiopur.">
+  <link rel="canonical" href="https://wjkelly.biz/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WJKelly Solutions">
+  <meta property="og:title" content="WJKelly Solutions">
+  <meta property="og:description" content="Product sourcing, overseas sales representation, fractional leadership and venture building. Portland, Oregon.">
+  <meta property="og:url" content="https://wjkelly.biz/">
+  <meta property="og:image" content="https://wjkelly.biz/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/favicon-180.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-40L45BE4RN"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-40L45BE4RN');</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "WJKelly Solutions LLC",
+    "url": "https://wjkelly.biz/",
+    "logo": "https://wjkelly.biz/img/icon-512.png",
+    "email": "bill@wjkelly.biz",
+    "address": { "@type": "PostalAddress", "addressLocality": "Portland", "addressRegion": "OR", "addressCountry": "US" },
+    "founder": { "@type": "Person", "name": "Bill Kelly", "url": "https://wjkelly.biz/bill/" }
+  }
+  </script>
 </head>
 <body>
-    <nav>
-        <a href="#" class="nav-logo" aria-label="WJKelly Solutions">
-            <img src="wjkelly_logo.png" alt="WJKelly Solutions">
-        </a>
-        <ul class="nav-links">
-            <li><a href="#services">Advisory</a></li>
-            <li><a href="#ventures">Ventures</a></li>
-            <li><a href="#writing">Writing</a></li>
-            <li><a href="#novel">Novel</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="WJKelly Solutions home"><img src="/img/wjkelly-logo-480.png" alt="WJKelly Solutions" width="480" height="166"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">What we do</a>
+      <a href="#ventures">Ventures</a>
+      <a href="#people">People</a>
+      <a class="btn btn-primary" href="#contact">Contact</a>
     </nav>
+  </div>
+</header>
 
-    <header class="hero">
-        <div class="hero-content">
-            <img src="wjkelly_logo.png" alt="WJKelly Solutions" class="hero-mark">
-            <p class="hero-eyebrow">Entrepreneur · Advisor · Author</p>
-            <h1 class="hero-title">Building things that <em>matter</em></h1>
-            <p class="hero-intro">
-                Over-educated entrepreneur with a track record of building companies at the intersection of technology and human need, from WebMD to medical education to AI. Currently CEO of Tiopur and TrueMath, advising early-stage companies, and querying agents for my debut novel.
-            </p>
-            <a href="#contact" class="hero-cta">
-                Let's talk
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-            </a>
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">WJKelly Solutions LLC · Portland, Oregon</div>
+      <h1>We take products and companies from <span>zero to one.</span></h1>
+      <p class="lede">WJKelly Solutions sources products from overseas manufacturers, represents US companies to buyers abroad, and provides fractional leadership to companies in the US. We also build companies of our own. TrueMath and Tiopur both started here.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://fantastical.app/bill-Rh8U/wjkelly-30-min">Book a 30-minute call</a>
+        <a class="btn btn-ghost" href="#services">What we do</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What we do</div>
+        <h2>Four practices, one team that has done the work itself</h2>
+        <p>Every engagement is led by someone who has started, run and sold for a company. We take on a small number of clients at a time.</p>
+      </div>
+      <div class="practices">
+        <article class="practice">
+          <div class="num">01 · Overseas</div>
+          <h3>Product sourcing</h3>
+          <p>We find and vet manufacturers overseas for US companies bringing a physical product to market, then stay on the relationship through samples, pricing and production.</p>
+          <ul>
+            <li>Supplier search and qualification</li>
+            <li>Samples, specifications and cost negotiation</li>
+            <li>Production follow-through and quality checks</li>
+          </ul>
+        </article>
+        <article class="practice">
+          <div class="num">02 · Overseas</div>
+          <h3>Sales representation</h3>
+          <p>We represent US companies and their products to distributors and buyers outside the US. We open the conversations, carry them in person, and report back on what the market is telling you.</p>
+          <ul>
+            <li>Distributor and buyer introductions</li>
+            <li>In-market meetings and follow-up</li>
+            <li>Pricing, terms and market feedback</li>
+          </ul>
+        </article>
+        <article class="practice">
+          <div class="num">03 · United States</div>
+          <h3>Fractional leadership</h3>
+          <p>Senior strategy, sales and fundraising leadership for US companies that need an experienced operator for a defined engagement before they hire full time.</p>
+          <ul>
+            <li>Fractional CEO and CSO roles, and advisory seats</li>
+            <li>Debt and equity fundraising support</li>
+            <li>Positioning, pipeline and go-to-market</li>
+          </ul>
+        </article>
+        <article class="practice">
+          <div class="num">04 · Ventures</div>
+          <h3>Venture building</h3>
+          <p>We start companies, fund and staff the first stage, and run them until they can stand on their own. Sourcing, sales and fundraising work all draw on what we learn building our own.</p>
+          <ul>
+            <li>Idea to first product and first customers</li>
+            <li>Founding leadership and early capital</li>
+            <li>Shared operations while each company grows</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="engagements-head">
+        <h3>Recent fractional and advisory work</h3>
+      </div>
+      <div class="engagements">
+        <a class="engagement" href="https://bliscare.com" target="_blank" rel="noopener">
+          <span class="role-tag">Fractional CEO</span>
+          <h4>BLISCare</h4>
+          <p>Unexpected surgical outcome protection, covering patients against unforeseen medical costs after surgery.</p>
+        </a>
+        <a class="engagement" href="https://nimbledistro.com" target="_blank" rel="noopener">
+          <span class="role-tag">Fractional CSO · Strategy</span>
+          <h4>Nimble Distro</h4>
+          <p>Oregon cannabis wholesale distribution, 3PL fulfillment and secure storage.</p>
+        </a>
+        <a class="engagement" href="https://ceclear.ai" target="_blank" rel="noopener">
+          <span class="role-tag">Advisor</span>
+          <h4>CE Clear</h4>
+          <p>AI-assisted, expert-reviewed workflows for accredited CME and CE content.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ventures">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Ventures</div>
+        <h2>Companies we are building now</h2>
+        <p>Both are independent companies started and supported by WJKelly Solutions. Bill Kelly is co-founder and CEO of each.</p>
+      </div>
+      <div class="ventures">
+        <a class="venture" href="https://truemath.ai" target="_blank" rel="noopener">
+          <img src="/img/truemath.png" alt="" width="88" height="88">
+          <div>
+            <h3>TrueMath</h3>
+            <div class="meta">truemath.ai · AI infrastructure</div>
+            <p>A deterministic, auditable math engine that serves as the calculation layer for AI workflows, so the numbers are accurate, explainable and reusable where language models fall short.</p>
+          </div>
+        </a>
+        <a class="venture" href="https://tiopur.com" target="_blank" rel="noopener">
+          <img src="/img/tiopur.png" alt="" width="88" height="70">
+          <div>
+            <h3>Tiopur</h3>
+            <div class="meta">tiopur.com · Consumer products</div>
+            <p>Fragrance-free, ozone-free odor-neutralizing products built on proprietary TIOPUR Renewed Air technology, starting with the cat litter box.</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="people" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">People</div>
+        <h2>Who you will work with</h2>
+      </div>
+      <div class="people">
+        <article class="person">
+          <img src="/img/bill.jpg" alt="Painted portrait of Bill Kelly" width="180" height="180" loading="lazy">
+          <div>
+            <h3>Bill Kelly</h3>
+            <div class="role">Founder</div>
+            <p>Bill has spent three decades building companies where technology meets human need. He co-founded Sapient Health Network, which became WebMD, along with Learning.com and ReelDx. He is co-founder and CEO of TrueMath and Tiopur, and leads WJKelly Solutions' sourcing, sales and fractional work.</p>
+            <a class="more" href="/bill/">More about Bill →</a>
+          </div>
+        </article>
+        <article class="person">
+          <img src="/img/dillon.jpg" alt="Painted portrait of Dillon" width="180" height="180" loading="lazy">
+          <div>
+            <h3>Dillon <span class="todo">[last name]</span></h3>
+            <div class="role"><span class="todo">[title]</span></div>
+            <p><span class="todo">[Two or three sentences on Dillon's background and which practices he works on.]</span></p>
+          </div>
+        </article>
+      </div>
+      <div class="record" aria-label="Companies co-founded by our team">
+        <div><strong>WebMD</strong><span>Co-founded Sapient Health Network, which became WebMD</span></div>
+        <div><strong>Learning.com</strong><span>Co-founded, digital literacy education</span></div>
+        <div><strong>ReelDx</strong><span>Co-founded, video-based medical education</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="eyebrow">Contact</div>
+        <h2>Tell us what you are trying to get from zero to one</h2>
+        <p class="lede">Whether it is a product to source, a market to open, or a company that needs a senior operator, a 30-minute call is the quickest way to find out if we are a fit.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://fantastical.app/bill-Rh8U/wjkelly-30-min">Book a call</a>
+          <a class="btn btn-ghost" href="mailto:bill@wjkelly.biz">bill@wjkelly.biz</a>
         </div>
-        <div class="hero-image">
-            <img src="headshot.jpg" alt="Bill Kelly">
-        </div>
-    </header>
+      </div>
+      <dl class="facts" aria-label="Company details">
+        <div><dt>Legal name</dt><dd>WJKelly Solutions LLC</dd></div>
+        <div><dt>Headquarters</dt><dd>Portland, Oregon, USA</dd></div>
+        <div><dt>Practices</dt><dd>Overseas product sourcing, overseas sales representation, fractional leadership, venture building</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:bill@wjkelly.biz">bill@wjkelly.biz</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/wjkellypdx/" target="_blank" rel="noopener">Bill Kelly</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
 
-    <section id="services" class="fade-in">
-        <p class="section-label">Fractional Leadership</p>
-        <h2 class="section-title">Executive partnership for companies<br>that need more than advice</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h3>Strategy & Vision</h3>
-                <p>Helping founding teams clarify their mission, refine their positioning, and build a roadmap that actually survives contact with the market.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h3>Fundraising Support</h3>
-                <p>From pitch refinement to investor introductions—I've been on both sides of the table and can help you tell your story to the right people.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M22 12H18L15 21L9 3L6 12H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <h3>Operational Execution</h3>
-                <p>Fractional CXO engagements for teams that need hands-on leadership—not another deck of recommendations to ignore.</p>
-            </div>
-        </div>
-    </section>
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 WJKelly Solutions LLC · Portland, Oregon</div>
+    <nav aria-label="Footer">
+      <a href="#services">What we do</a>
+      <a href="#ventures">Ventures</a>
+      <a href="/bill/">Founder</a>
+      <a href="mailto:bill@wjkelly.biz">Email</a>
+    </nav>
+  </div>
+</footer>
 
-    <section id="ventures" class="fade-in">
-        <p class="section-label">Current Ventures</p>
-        <h2 class="section-title">What I'm building now</h2>
-        <p class="ventures-intro">These are companies I've co-founded and am actively raising capital for. Each one is tackling a problem I care deeply about.</p>
-        
-        <div class="venture-list">
-            <a href="https://truemath.ai" target="_blank" class="venture-item">
-                <div class="venture-name">
-                    <img src="logo-truemath.png" alt="TrueMath logo" class="venture-logo">
-                    <div class="venture-name-text">
-                        TrueMath
-                        <span>truemath.ai · Co-founder & CEO</span>
-                    </div>
-                </div>
-                <p class="venture-desc">A deterministic, auditable math engine that acts as the execution layer for AI workflows, ensuring accurate, explainable, and reusable calculations where language models fall short.</p>
-                <span class="venture-link">
-                    Learn more
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-            </a>
-            <a href="https://tiopur.com" target="_blank" class="venture-item">
-                <div class="venture-name">
-                    <img src="logo-tiopur.png" alt="Tiopur logo" class="venture-logo">
-                    <div class="venture-name-text">
-                        Tiopur
-                        <span>tiopur.com · Co-founder & CEO</span>
-                    </div>
-                </div>
-                <p class="venture-desc">Fragrance-free, ozone-free odor-neutralizing products using proprietary "TIOPUR Renewed Air" technology, starting with solutions for cat litter box smells.</p>
-                <span class="venture-link">
-                    Learn more
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                </span>
-            </a>
-        </div>
-
-        <div class="legacy-grid">
-            <div class="legacy-item">
-                <h4>WebMD</h4>
-                <p>Co-founded Sapient Health Network, which became WebMD</p>
-            </div>
-            <div class="legacy-item">
-                <h4>Learning.com</h4>
-                <p>Co-founder, digital literacy education</p>
-            </div>
-            <div class="legacy-item">
-                <h4>ReelDx</h4>
-                <p>Co-founder, video-based medical education</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="writing" class="fade-in">
-        <p class="section-label">Writing</p>
-        <h2 class="section-title">Recent thinking</h2>
-        <p class="writing-intro">I write about AI, entrepreneurship, and what it means to build things that matter. Follow along on the TrueMath blog or my personal Substack.</p>
-        
-        <div class="writing-grid">
-            <a href="https://blog.truemath.ai/for-agentic-workflows-the-safe-zone-is-a-choice/" target="_blank" class="writing-card">
-                <span class="writing-source">TrueMath Blog</span>
-                <h3>For Agentic Workflows, the Safe Zone Is a Choice</h3>
-                <p>Two frameworks for managing AI agent risk both stop one step short. The irreversible action nobody classified is a wrong calculation.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-            <a href="https://blog.truemath.ai/the-ai-math-revolution-is-here-but-its-missing-a-critical-layer/" target="_blank" class="writing-card">
-                <span class="writing-source">TrueMath Blog</span>
-                <h3>The AI Math Revolution Is Here. But It's Missing a Critical Layer</h3>
-                <p>AI now solves Olympiad problems and research-level math. That breakthrough creates an urgent need for deterministic execution infrastructure.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-            <a href="https://truemath.ai/ai-math-ibm-mitigation-framework-truemath/" target="_blank" class="writing-card">
-                <span class="writing-source">TrueMath Blog</span>
-                <h3>Why AI Math Needs Deterministic Infrastructure: Lessons from IBM's LLM Output Drift Study</h3>
-                <p>LLMs are powerful but unreliable for math. A new IBM study confirms what we've been building toward.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-            <a href="https://truemath.ai/whats-possible-when-ai-math-is-no-longer-a-blocker/" target="_blank" class="writing-card">
-                <span class="writing-source">TrueMath Blog</span>
-                <h3>What's Possible When AI Math is No Longer a Blocker?</h3>
-                <p>How reliable, deterministic calculation unlocks real AI workflows like ROI analysis, what-if modeling, and scenario planning.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-            <a href="https://billkelly502579.substack.com/p/buffett-is-water" target="_blank" class="writing-card">
-                <span class="writing-source">Substack</span>
-                <h3>Buffett Is Water</h3>
-                <p>A weekend at Berkshire Hathaway's shareholder meeting, a conversation with my brother-in-law, and a search for steadiness in the age of disruption.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-            <a href="https://billkelly502579.substack.com/p/the-best-things-dont-last" target="_blank" class="writing-card">
-                <span class="writing-source">Substack</span>
-                <h3>The Best Things Don't Last</h3>
-                <p>Why Hood strawberries, first kisses, and the moments that can't be archived are extraordinary precisely because they're ephemeral.</p>
-                <span class="writing-link">Read post →</span>
-            </a>
-        </div>
-
-        <div class="writing-links">
-            <a href="https://truemath.ai/blog" target="_blank" class="writing-destination">
-                <span>TrueMath Blog</span>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-            <a href="https://billkelly502579.substack.com" target="_blank" class="writing-destination">
-                <span>Substack</span>
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </a>
-        </div>
-    </section>
-
-    <section id="novel" class="fade-in">
-        <div class="novel-content">
-            <div class="novel-meta">
-                <p class="section-label">Fiction</p>
-                <span class="novel-badge">Seeking Representation</span>
-                <h3>Mysts, Inc.</h3>
-                <p class="subtitle">A novel about memory, regret, and the realities we construct in search of meaning.</p>
-                <p class="novel-author-note">I've spent my career building technology companies and grappling with the human consequences of what we create. This novel is the distillation of decades thinking about corporate responsibility, the seductive danger of technological escapism, and what we owe each other when the products we build change how people experience reality. I wrote this book because I had to—and I'm committed to doing whatever it takes to see it succeed.</p>
-                <div class="novel-cta">
-                    <a href='/mysts-chapter-one'>
-                        Read Chapter 1
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                    <a href="mailto:bill@wjkelly.biz?subject=Mysts, Inc. - Literary Inquiry">
-                        For agents & publishers
-                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </a>
-                </div>
-            </div>
-            <div class="novel-synopsis">
-                <p>John Mitchell built the company he always thought he wanted. After three decades of near-misses, the Portland tech veteran finally has the platform, the valuation, the IPO on the horizon, the version of himself he can stand. Mysts VR lets users live their unlived lives, the relationship they didn't pursue, the job they didn't take, the family they didn't lose, rendered in real time by his co-founder Amelia Huang's deterministic engine. Then a <em>Wall Street Journal</em> piece names a Memphis family destroyed by the product, Congress calls hearings, and John discovers that what his platform actually does is something stranger and less defensible than what he and Amelia have been telling the world for five years. And someone inside the company has been watching him use it.</p>
-                <br>
-                <p>What John has been using it for is a woman he barely knew in high school, a life in Greece that never happened, a version of himself who left his religion at seventeen instead of forty. The company is coming apart. A whistleblower has retained counsel. The chairman has been running something parallel to Mysts that John was never meant to see. And Kathy, who stayed in the faith John left and held the marriage anyway, is about to learn what her husband has been doing with the platform he built. John has to decide what he can still honor. <em>Mysts, Inc.</em> is a literary novel about regret, attention, and the architectures we build to avoid our own lives.</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="fade-in">
-        <p class="section-label">Get in Touch</p>
-        <h2 class="section-title">I'm always happy to talk—about ventures, advisory work, or just interesting ideas</h2>
-        <p class="contact-subtitle">Portland, OR · Married, four kids · Probably drinking coffee right now</p>
-        <div class="contact-buttons">
-            <a href="https://fantastical.app/bill-Rh8U/wjkelly-30-min" target="_blank" class="btn btn-primary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="1.5"/>
-                    <path d="M16 2V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M8 2V6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M3 10H21" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                Book a call
-            </a>
-            <a href="mailto:bill@wjkelly.biz" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                bill@wjkelly.biz
-            </a>
-            <a href="https://www.linkedin.com/in/wjkellypdx/" target="_blank" class="btn btn-secondary">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M6 9H2V21H6V9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M4 6C5.10457 6 6 5.10457 6 4C6 2.89543 5.10457 2 4 2C2.89543 2 2 2.89543 2 4C2 5.10457 2.89543 6 4 6Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                LinkedIn
-            </a>
-        </div>
-    </section>
-
-    <footer>
-        <img src="wjkelly_logo.png" alt="WJKelly Solutions" class="footer-logo">
-        <p class="footer-text">© 2026 WJKelly LLC. All rights reserved.</p>
-    </footer>
-
-    <script>
-        // Scroll animation observer
-        const observerOptions = {
-            root: null,
-            rootMargin: '0px',
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-
-        // Smooth scroll for nav links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-    </script>
 </body>
 </html>
