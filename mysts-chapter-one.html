@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mysts, Inc. — Chapter One | Bill Kelly</title>
+    <meta name="description" content="Read the opening chapter of Mysts, Inc., a literary novel by Bill Kelly.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png">
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-40L45BE4RN"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-40L45BE4RN');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=Lora:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #faf9f7;
+            --color-text: #1a1a1a;
+            --color-text-muted: #5a5a5a;
+            --color-accent: #2d4a3e;
+            --color-accent-light: #e8eeeb;
+            --color-warm: #c4a574;
+            --color-border: #e0ddd8;
+            --font-serif: 'Instrument Serif', Georgia, serif;
+            --font-sans: 'DM Sans', -apple-system, sans-serif;
+            --font-reading: 'Lora', Georgia, serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            font-size: 17px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            z-index: 1000;
+        }
+
+        a { color: var(--color-accent); text-decoration: none; transition: color 0.2s ease; }
+        a:hover { color: var(--color-warm); }
+
+        nav {
+            position: sticky;
+            top: 0;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(250, 249, 247, 0.92);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-logo img {
+            height: 32px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-back {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--color-text-muted);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-back:hover { color: var(--color-text); }
+
+        .nav-back svg { transition: transform 0.2s ease; }
+
+        .nav-back:hover svg { transform: translateX(-3px); }
+
+        /* Chapter header */
+        .chapter-header {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 6rem 2rem 3rem;
+            text-align: center;
+        }
+
+        .chapter-eyebrow {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.25em;
+            color: var(--color-warm);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .chapter-title-novel {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 400;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .chapter-subtitle {
+            font-family: var(--font-sans);
+            color: var(--color-text-muted);
+            font-size: 1rem;
+            margin-bottom: 3rem;
+            font-style: normal;
+        }
+
+        .chapter-number {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3em;
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .chapter-name {
+            font-family: var(--font-serif);
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-style: italic;
+            color: var(--color-text);
+            font-weight: 400;
+        }
+
+        .chapter-rule {
+            width: 60px;
+            height: 1px;
+            background: var(--color-warm);
+            margin: 3rem auto 0;
+        }
+
+        /* Body text */
+        .chapter-body {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 2rem 2rem 6rem;
+            font-family: var(--font-reading);
+            font-size: 1.15rem;
+            line-height: 1.85;
+            color: #2a2a2a;
+        }
+
+        .chapter-body p {
+            margin-bottom: 1.5rem;
+            text-indent: 2rem;
+        }
+
+        /* First paragraph of a section: no indent, drop-cap */
+        .chapter-body p.first {
+            text-indent: 0;
+        }
+
+        .chapter-body p.first::first-letter {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 0.85;
+            float: left;
+            padding: 0.4rem 0.6rem 0 0;
+            color: var(--color-accent);
+        }
+
+        .chapter-body em { font-style: italic; }
+        .chapter-body strong { font-weight: 700; }
+
+        /* Screen text: anything displayed on a phone or laptop. Bold. */
+        .chapter-body .screen {
+            text-indent: 0;
+            text-align: center;
+            font-weight: 700;
+            color: var(--color-accent);
+            margin: 2rem 0;
+        }
+
+        .chapter-body .screen-lead {
+            font-size: 1.4rem;
+            letter-spacing: 0.06em;
+            margin: 0 0 2rem;
+        }
+
+        .chapter-body .screen-headline {
+            font-size: 1.25rem;
+            line-height: 1.5;
+        }
+
+        /* Longer screen text pulled from an article. Bold, set off by a rule. */
+        .chapter-body .screen-excerpt {
+            text-indent: 0;
+            text-align: left;
+            font-weight: 700;
+            padding-left: 2rem;
+            border-left: 2px solid var(--color-warm);
+            margin: 1.75rem 0;
+            color: #2a2a2a;
+            font-size: 1.05rem;
+            line-height: 1.75;
+        }
+
+        /* Handwriting on the whiteboard. Neither screen nor thought. */
+        .chapter-body .whiteboard {
+            text-indent: 0;
+            text-align: center;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--color-accent);
+            margin: 1.75rem 0;
+        }
+
+        .chapter-body .scene-break {
+            text-align: center;
+            margin: 2.5rem 0;
+            letter-spacing: 0.5em;
+            color: var(--color-warm);
+            text-indent: 0;
+        }
+
+        /* Footer CTA */
+        .chapter-end {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            text-align: center;
+        }
+
+        .chapter-end-rule {
+            width: 100%;
+            height: 1px;
+            background: var(--color-border);
+            margin-bottom: 3rem;
+        }
+
+        .chapter-end h3 {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .chapter-end p {
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            font-family: var(--font-sans);
+        }
+
+        .chapter-end-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.75rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-family: var(--font-sans);
+        }
+
+        .btn-primary { background: var(--color-accent); color: white; }
+        .btn-primary:hover { background: var(--color-text); color: white; transform: translateY(-2px); }
+
+        .btn-secondary {
+            background: white;
+            color: var(--color-text);
+            border: 1px solid var(--color-border);
+        }
+        .btn-secondary:hover { border-color: var(--color-accent); color: var(--color-accent); transform: translateY(-2px); }
+
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            gap: 1.5rem;
+        }
+
+        .footer-logo {
+            height: 24px;
+            width: auto;
+            opacity: 0.6;
+        }
+
+        .footer-text {
+            color: var(--color-text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            nav { padding: 1rem 1.5rem; }
+            .nav-logo img { height: 26px; }
+            .chapter-header { padding: 3rem 1.5rem 2rem; }
+            .chapter-body {
+                padding: 1rem 1.5rem 4rem;
+                font-size: 1.05rem;
+                line-height: 1.8;
+            }
+            .chapter-body p { text-indent: 1.5rem; }
+            .chapter-body p.first::first-letter {
+                font-size: 3.5rem;
+            }
+            footer {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a aria-label='WJKelly Solutions' class='nav-logo' href='/'>
+            <img src="wjkelly_logo.png" alt="WJKelly Solutions">
+        </a>
+        <a class='nav-back' href='/'>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M12 7H2M2 7L6 11M2 7L6 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Back to home
+        </a>
+    </nav>
+
+    <header class="chapter-header">
+        <p class="chapter-eyebrow">A Novel by Bill Kelly</p>
+        <h1 class="chapter-title-novel">Mysts, Inc.</h1>
+        <p class="chapter-subtitle">A novel about memory, regret, and the realities we construct in search of meaning.</p>
+        <p class="chapter-number">Chapter One</p>
+        <h2 class="chapter-name">Shit Hitting Fan</h2>
+        <p class="chapter-subtitle" style="margin-top: 1rem; margin-bottom: 0;">March 15</p>
+        <div class="chapter-rule"></div>
+    </header>
+
+    <article class="chapter-body">
+        <p class="screen screen-lead">WTF</p>
+
+        <p class="first">John Mitchell stared at the text from Amelia. Three letters. No emoji. No question mark. No clarification. Pure emotion, glowing on his phone. Timestamp: 6:34 a.m.</p>
+
+        <p>He wondered if she was always up early on a Sunday, or whether she&rsquo;d gotten some sort of alert about the article.</p>
+
+        <p>His phone vibrated. A call from Rajesh Kapoor, chairman of the Mysts, Inc. board. Of course.</p>
+
+        <p>He set it face down on his desk and let it vibrate.</p>
+
+        <p>To exert some control, he walked to the Nespresso machine, slid in a pod, positioned a bright red cup, and pressed the Lungo button twice.</p>
+
+        <p>Outside, dawn painted the clouds over Portland in soft oranges and golds. But all he could see was the <em>Wall Street Journal</em> homepage glowing on his laptop:</p>
+
+        <p class="screen screen-headline">Growing Scrutiny of Mysts VR Sparks Congressional Inquiry</p>
+
+        <p>The buzzing stopped. Then started again.</p>
+
+        <p>He picked it back up. Amelia&rsquo;s <strong>WTF</strong> still showed.</p>
+
+        <p>After three rings, he answered.</p>
+
+        <p>&ldquo;Hey Rajesh.&rdquo;</p>
+
+        <p>&ldquo;You saw the Journal hit piece?&rdquo;</p>
+
+        <p>&ldquo;Finished the main article. Haven&rsquo;t read the op-ed yet.&rdquo;</p>
+
+        <p>&ldquo;Wouldn&rsquo;t bother. Same shit, just with a PhD.&rdquo;</p>
+
+        <p>&ldquo;Right.&rdquo;</p>
+
+        <p>The article kept replaying in his head. Chronolag. A whistleblower. A father in Memphis claiming their tech was destroying his family.</p>
+
+        <p>Every word had landed like a slap. As he read, he regretted not replying to the reporter&rsquo;s queries. PR said no. Board said no. Didn&rsquo;t want to stir the pot, not with the IPO in the balance.</p>
+
+        <p>He hadn&rsquo;t noticed the Nespresso rumbling.</p>
+
+        <p>&ldquo;You OK, John? They&rsquo;re taking a pretty big swing at us.&rdquo;</p>
+
+        <p>It almost sounded like Rajesh actually cared. That made it worse.</p>
+
+        <p>&ldquo;I&rsquo;m OK.&rdquo;</p>
+
+        <p>&ldquo;Well, we&rsquo;ve got to defend ourselves. You&rsquo;ve been a great visionary, John. Big thinker, but slow mover, you know?&rdquo; John said nothing.</p>
+
+        <p>&ldquo;Now&rsquo;s the time to step up to the big leagues. A lot is riding on this.&rdquo;</p>
+
+        <p>A longer pause, long enough to feel scripted. Was he counting seconds?</p>
+
+        <p><em>One-Mississippi.</em></p>
+
+        <p>A flash of mid-&rsquo;90s playgrounds in SE Portland came and went.</p>
+
+        <p><em>Two-Mississippi.</em></p>
+
+        <p>&ldquo;Can you do that, John?&rdquo;</p>
+
+        <p>The repeated use of his name made him tighten his grip on the phone. Rajesh was easily fifteen years his junior but treated him like a rookie. He suppressed a sarcastic retort. Decided to pause a second himself.</p>
+
+        <p><em>Three-Mississippi.</em></p>
+
+        <p>&ldquo;I can.&rdquo;</p>
+
+        <p>&ldquo;That&rsquo;s good. We&rsquo;ve worked too hard to get this far only to have some idiot grandstanding congressman derail us. We&rsquo;re in a revolution, John. Government is incapable of doing what we do, or even understanding where we&rsquo;re going with it. We need to be the goddamned revolutionaries.&rdquo;</p>
+
+        <p>John resisted rolling his eyes, which he imagined Rajesh would pick up even over the phone. Using &ldquo;revolution&rdquo; to describe Mysts, Inc. may have topped the list of Rajesh&rsquo;s sayings that John would be happy to live without.</p>
+
+        <p>Rajesh didn&rsquo;t wait for a response. &ldquo;They&rsquo;re asking 20th-century questions about 21st-century tools. If we let fear dictate the roadmap, we might as well go back to making search engines. Congress can&rsquo;t even maintain a website.&rdquo;</p>
+
+        <p>John cut in. &ldquo;Let&rsquo;s get the board together on Wednesday. I&rsquo;ll put together an agenda and get the meeting scheduled.&rdquo;</p>
+
+        <p>&ldquo;Yes. Thanks. Looking forward to it. Let&rsquo;s shut this down, or judo-move it to our advantage.&rdquo;</p>
+
+        <p>Another item on the list: stupid martial arts analogies.</p>
+
+        <p>John wrapped up: &ldquo;We&rsquo;ll talk more Wednesday.&rdquo; Then he pushed &ldquo;End&rdquo; without waiting for a &ldquo;goodbye.&rdquo;</p>
+
+        <p>He took a breath and stared at the phone. He wished it would ring again. Anything that would take his mind off the headline, the call with Rajesh, the text from Amelia. An unexpected call from Michelle? She kept odd hours. Even spam would work. But nothing came. It was Sunday morning, after all.</p>
+
+        <p>He set down the phone and walked the three paces to the forgotten red cup. The coffee was cold. Of course it was. He took a sip anyway.</p>
+
+        <p>Usually the office was a sort of sanctuary. This morning it was claustrophobic. Familiar objects pressed in: industry awards, framed prototype screenshots, old books from his MBA days. A well-worn copy of Asimov&rsquo;s <em>Foundation</em> series that had meant a lot to him decades ago.</p>
+
+        <p>On top of the bookshelf, a photo of him and Amelia from the night they celebrated the EmeraldCatalyst round. That was the night Amelia told him her idea for naming the company. She was right about the name. They had adopted her suggestion. She was probably right about a lot of things.</p>
+
+        <p>He remembered the relief. The toasts, the handshake with Rajesh. He&rsquo;d finally been on track for the kind of success he&rsquo;d worked toward for years.</p>
+
+        <p>Kathy&rsquo;s voice was quiet as they left the party: &ldquo;Protect Amelia.&rdquo; He&rsquo;d tried, hadn&rsquo;t he?</p>
+
+        <p>He leaned back in his ancient Aeron and let his eyes wander. A vase of fresh-cut hyacinths stared at him. Kathy had been delighted by the first spring blooms. Yesterday she&rsquo;d left three of them in his office, bright and violet-blue. He wished they would cheer him up. Instead, the smell was too sweet, the color too bright. He fought irritation, but couldn&rsquo;t throw them out.</p>
+
+        <p>The whiteboard across from the desk was mostly blank. It had only one scribbled phrase, which he&rsquo;d written sometime in the past week:</p>
+
+        <p class="whiteboard">Temporal compression &ne; emotional containment.</p>
+
+        <p>He couldn&rsquo;t remember what meeting that came from. Was it even from a meeting? Was it about the product, or himself? It was getting harder to tell the difference these days. Fragments of strategy and introspection tangled into the same handwriting.</p>
+
+        <p>He stood and moved toward the window. The sun was fully up, but the neighborhood was asleep. A still Sunday morning. Two raccoons sauntered across the backyard.</p>
+
+        <p>Inside, everything buzzed.</p>
+
+        <p>Near the window, a framed photo from their Costa Rica trip caught the light. Kathy, the kids, him. Michelle was still going by Michael then, the summer between junior and senior year. It was the end of a whitewater rafting trip as they crested the final rapid. Everyone was wet and wild-eyed. Faces were somewhere between terror and joy. He could almost hear Kathy&rsquo;s laugh.</p>
+
+        <p>Did she still laugh like that? Unguarded?</p>
+
+        <p>He always told himself that image meant stability. Proof that whatever twists they went through, whatever compromises he&rsquo;d made, the important things were intact. Lately, though, it seemed more like a reminder that time was always moving.</p>
+
+        <p>The morning&rsquo;s events pressed back into his mind. A familiar dread started to take hold, one he&rsquo;d had in previous ventures. The sense that something was about to fall, that some inevitable death blow was coming. Inevitable to everyone but him.</p>
+
+        <p>He sat at his desk and tried to meditate. The coaching cost enough. He closed his eyes, felt the weight of his body, worked to clear his mind. It lasted less than a minute. The promise of mindfulness never seemed to pay off. He could never quite achieve the requisite state of empty calm.</p>
+
+        <p><em>Just get to it.</em> He typed a line at the top of a blank document:</p>
+
+        <p class="screen">March 18 Board Meeting: Draft Agenda.</p>
+
+        <p>He tried to remember where to begin, his mind swirling. The cursor blinked back at him, patient and dumb.</p>
+
+        <p>He found himself wondering about the Memphis man from the article: Tony Martinez. He wanted to know more. The internet was already dissecting the Martinez family. Cruel critiques of his wife, Cecilia, who used Mysts VR extensively. The article had only been out a couple of hours. One section from the Journal report stuck with him:</p>
+
+        <p class="screen-excerpt">&ldquo;For months, Cecilia Martinez used Mysts VR&rsquo;s Temporal Acceleration feature almost daily. Referred to as TA, it allows users to experience hours of subjective time in a single session. Use often leaves behind lingering cognitive disorientation referred to as chronolag. According to Tony Martinez, her husband, Ms. Martinez eventually struggled to distinguish real memories from virtual ones.&rdquo;</p>
+
+        <p>He closed the tab.</p>
+
+        <p>A distressing mental image appeared uninvited: Kathy struggling with the platform&rsquo;s effects. Losing her sense of reality.</p>
+
+        <p>He was glad she never used it. Never wanted to.</p>
+
+        <p>Mysts VR was benign, he&rsquo;d convinced himself. Features like Temporal Acceleration were optional. But he hadn&rsquo;t been so sure lately. He knew what that felt like, the blurring of what was real. He&rsquo;d felt it. And he knew about chronolag.</p>
+
+        <p><em>Fucking chronolag.</em></p>
+
+        <p>From the hallway, a door clicked. He heard soft footsteps, then the distant sound of a cabinet closing. Kathy&rsquo;s Sundays were still structured. Full. His: a blank canvas these days. Which he liked. Mostly.</p>
+
+        <p>For a second, he considered calling out to her with a quiet &ldquo;good morning.&rdquo; But the moment passed, and he let it. No reason to weigh her down with this new crisis. He knew she&rsquo;d come to him for a kiss before leaving. He noticed the smell of the hyacinths.</p>
+
+        <p>The screen had dimmed. A tap of the trackpad, and the glow returned.</p>
+
+        <p class="screen">March 18 Board Meeting: Draft Agenda.</p>
+
+        <p>Another single buzz from the phone.</p>
+
+        <p>From Amelia:</p>
+
+        <p class="screen">You doing OK?</p>
+
+        <p>The compassion in that message calmed him a little. He breathed. <em>OK? Not really. But maybe, just maybe, not alone.</em></p>
+
+        <p>He answered with a thumbs-up, set the phone down, took another unsatisfying sip. Then he closed his eyes to think.</p>
+    </article>
+
+    <section class="chapter-end">
+        <div class="chapter-end-rule"></div>
+        <h3>Thank you for reading.</h3>
+        <p><em>Mysts, Inc.</em> is complete at 82,000 words and currently seeking literary representation.</p>
+        <div class="chapter-end-buttons">
+            <a href="mailto:bill@wjkelly.biz?subject=Mysts, Inc. - Literary Inquiry" class="btn btn-primary">
+                For agents & publishers
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7H12M12 7L8 3M12 7L8 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class='btn btn-secondary' href='/'>
+                Back to home
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <img src="wjkelly_logo.png" alt="WJKelly Solutions" class="footer-logo">
+        <p class="footer-text">© 2026 WJKelly LLC. All rights reserved.</p>
+    </footer>
+</body>
+</html>
