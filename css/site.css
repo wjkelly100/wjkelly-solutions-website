@@ -208,3 +208,5 @@ section { padding: 96px 0; }
 .novel .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
 .novel .body p { color: var(--ink-2); }
 .novel .body p + p { margin-top: 16px; }
+.engagement .result { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink); font-size: 15px; font-weight: 500; }
+.engagement p:not(.result) { margin-bottom: 6px; }
