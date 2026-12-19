@@ -139,7 +139,8 @@ section { padding: 96px 0; }
 .person h3 { font-size: 24px; }
 .person .role { color: var(--green); font-weight: 600; font-size: 15px; margin: 4px 0 12px; }
 .person p { color: var(--ink-2); font-size: 16px; }
-.person .more { display: inline-block; margin-top: 14px; font-weight: 600; font-size: 15px; text-decoration: none; }
+.person .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 14px; }
+.person .more { display: inline-block; font-weight: 600; font-size: 15px; text-decoration: none; }
 .person .more:hover { text-decoration: underline; }
 @media (max-width: 480px) { .person { grid-template-columns: 1fr; } .person img { width: 140px; height: 140px; } }
 
