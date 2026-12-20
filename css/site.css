@@ -149,6 +149,9 @@ section { padding: 96px 0; }
 .record div { background: var(--paper); padding: 24px; }
 .record strong { display: block; font-size: 18px; color: var(--navy); }
 .record span { font-size: 14px; color: var(--ink-2); }
+/* Let a leftover last item fill its row so the grid never shows an empty cell */
+.record div:last-child:nth-child(3n+1) { grid-column: 1 / -1; }
+.record div:last-child:nth-child(3n+2) { grid-column: span 2; }
 @media (max-width: 680px) { .record { grid-template-columns: 1fr; } }
 
 /* Company facts + contact */
